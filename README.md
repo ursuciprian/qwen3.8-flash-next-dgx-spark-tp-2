@@ -7,10 +7,10 @@
 <!-- numbers:start (scripts/make_charts.py writes this block) -->
 <table align="center">
   <tr>
-    <td align="center"><h2>86 / 113 tok/s</h2><b>TG c1</b><br><sub>defaults (ISL/OSL 2048/512), v2.0.0<br>/ T=0, thinking off (coding), v2.0.0</sub></td>
-    <td align="center"><h2>195 / 317 tok/s</h2><b>TG aggregate c8</b><br><sub>defaults (ISL/OSL 2048/512), v2.0.0<br>/ T=0, thinking off (coding), v2.0.0</sub></td>
+    <td align="center"><h2>86 / 113 tok/s</h2><b>TG c1</b><br><sub>defaults (ISL/OSL 2048/512)<br>/ T=0, thinking off (coding)</sub></td>
+    <td align="center"><h2>195 / 317 tok/s</h2><b>TG aggregate c8</b><br><sub>defaults (ISL/OSL 2048/512)<br>/ T=0, thinking off (coding)</sub></td>
     <td align="center"><h2>90/100</h2><b>Hardmode</b><br><sub>pass ≥ 88, T=0, thinking on</sub></td>
-    <td align="center"><h2>5.5 s</h2><b>TTFT, ISL 16K</b><br><sub>c1, cold prefix</sub></td>
+    <td align="center"><h2>5.6 s</h2><b>TTFT, ISL 16K</b><br><sub>c1, cold prefix</sub></td>
   </tr>
 </table>
 
@@ -31,8 +31,8 @@
 | TG c1, coding, defaults, per-prompt median | 92.0 tok/s | – | 1 | 36 prompts, OSL ≤768; 100/108 requests hit the 768-token cap inside thinking | server defaults, thinking on | v2.0.0 (2026-10-10) | [results](results/k76-capability-matrix-20261010-1059/2x/) |
 | TG aggregate c8, defaults | 195.3 tok/s | 5.12 | 3 | llama-benchy task mode, ISL/OSL 2048/512 | T=1.0, top-p 0.95, top-k 20, thinking on | v2.0.0 (2026-10-10) | [results](results/k86-boot-noise-power-20261010-1704/) |
 | TG aggregate c8, coding | 317.4 tok/s | 1.34 | 3 | 36 prompts, OSL ≤768, aggregate output tok/s per pass | T=0, thinking off | v2.0.0 (2026-10-10) | [results](results/k86-boot-noise-power-20261010-1704/) |
-| TTFT, ISL 16K | 5.49 s | 0.04 | 4 | c1, cold prefix | – | v2.2.0 (2026-10-15) | [results](https://github.com/ursuciprian/qwen3.8-flash-next-1x-dgx-spark/tree/main/results/k101s-1x-gdn-prefill-views-ab-20261015-1600/tp2/) |
-| Hardmode | 90/100 | – | 1 | 88 multi-step tool-use scenarios; pass ≥ 88 | T=0, thinking on | v2.2.0 (2026-10-16) | [results](results/k104-2x-gdn-views-gate-20261016-1131/) |
+| TTFT, ISL 16K | 5.64 s | – | 1 | c1, cold prefix | – | v2.0.0 (2026-10-10) | [results](results/k76-capability-matrix-20261010-1059/2x/) |
+| Hardmode | 90/100 | – | 1 | 88 multi-step tool-use scenarios; pass ≥ 88 | T=0, thinking on | v2.0.0 (2026-10-09) | [BENCHMARKS](docs/BENCHMARKS.md) |
 | GPU power, idle | 19.5 W | – | 3 | server up, no requests, 120 s | – | v2.0.0 (2026-10-10) | [results](results/k86-boot-noise-power-20261010-1704/) |
 | GPU power, TG c1 defaults | 49.8 W | – | 3 | power.draw, GPU only (nvidia-smi), not wall power, mean over the cell | T=1.0, top-p 0.95, top-k 20, thinking on | v2.0.0 (2026-10-10) | [results](results/k86-boot-noise-power-20261010-1704/) |
 | TG per GPU watt, c1 defaults | 1.73 tok/s/W | – | 3 | TG aggregate / GPU W | T=1.0, top-p 0.95, top-k 20, thinking on | v2.0.0 (2026-10-10) | [results](results/k86-boot-noise-power-20261010-1704/) |
@@ -46,7 +46,7 @@ Method and full tables: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
 <!-- badges:start (scripts/make_charts.py writes this block) -->
 <p align="center">
-  <img alt="release: v2.2.0" src="https://img.shields.io/badge/release-v2.2.0-0969da?style=flat-square">
+  <img alt="release: v2.0.0" src="https://img.shields.io/badge/release-v2.0.0-0969da?style=flat-square">
   <img alt="hardware: 2× DGX Spark" src="https://img.shields.io/badge/hardware-2%C3%97%20DGX%20Spark-555555?style=flat-square">
   <img alt="quality gate: passed" src="https://img.shields.io/badge/quality%20gate-passed-2ea44f?style=flat-square">
   <img alt="license: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-555555?style=flat-square">
@@ -163,12 +163,12 @@ requests hit the prefix cache and run PP only on the new tokens.
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/latency-dark.svg"><img src="docs/img/latency-light.svg" alt="TTFT in seconds vs ISL, c1, cold prefix, per setup. End values labelled." width="420"></picture>
 </p>
 
-<sub>Left: 1x Spark v2.1.0, 2x Spark TP=2 v2.0.0, 2x Spark DP=2 v2.1.0; llama-benchy task mode. Right: 1x Spark v2.1.0, 2x Spark TP=2 v2.2.0/v1.4.0; c1, cold prefix.</sub>
+<sub>Left: 1x Spark v2.1.0, 2x Spark TP=2 v2.0.0, 2x Spark DP=2 v2.1.0; llama-benchy task mode. Right: 1x Spark v2.5.0, 2x Spark TP=2 v2.0.0/v1.4.0; c1, cold prefix.</sub>
 
 <details>
 <summary><sub>Runs, method and raw data</sub></summary>
 
-<sub>Left: llama-benchy task mode (agent coding turn), ISL/OSL 2048/512, T=1.0, top-p 0.95, top-k 20, thinking on, prefix caching. Aggregate = all output tokens / wall time, PP included; per request = TG rate of one stream after its first token.<br>1x Spark: release v2.1.0, 2026-10-08, llama-benchy task mode, mean ± sd over runs, one boot<br>2x Spark TP=2: release v2.0.0, 2026-10-10, llama-benchy 0.4.1.dev4+g0d4de4271, mean ± sd of 3 runs, one boot<br>2x Spark DP=2: release v2.1.0, 2026-10-10, llama-benchy 0.4.1.dev4+g0d4de4271, mean ± sd of 3 runs, one boot<br>Versions are numbered per setup. Data: [docs/data/capability.csv](docs/data/capability.csv), with the source file of every point.<br><br>Right: c1, cold prefix (no cache hit). Each point: mean of 1 to 4 samples of one run (n per point in the CSV).<br>1x Spark: release v2.1.0, 2026-10-10, llama-benchy 0.4.1.dev4+g0d4de4271<br>2x Spark TP=2: release v2.2.0, 2026-10-15, cold.py (k101); v1.4.0, 2026-10-07, fidelity_probe.py<br>1x Spark: not measured above 128K yet.<br>Data: [docs/data/capability.csv](docs/data/capability.csv), with the source file of every point.</sub>
+<sub>Left: llama-benchy task mode (agent coding turn), ISL/OSL 2048/512, T=1.0, top-p 0.95, top-k 20, thinking on, prefix caching. Aggregate = all output tokens / wall time, PP included; per request = TG rate of one stream after its first token.<br>1x Spark: release v2.1.0, 2026-10-08, llama-benchy task mode, mean ± sd over runs, one boot<br>2x Spark TP=2: release v2.0.0, 2026-10-10, llama-benchy 0.4.1.dev4+g0d4de4271, mean ± sd of 3 runs, one boot<br>2x Spark DP=2: release v2.1.0, 2026-10-10, llama-benchy 0.4.1.dev4+g0d4de4271, mean ± sd of 3 runs, one boot<br>Versions are numbered per setup. Data: [docs/data/capability.csv](docs/data/capability.csv), with the source file of every point.<br><br>Right: c1, cold prefix (no cache hit). Each point: mean of 1 to 4 samples of one run (n per point in the CSV).<br>1x Spark: release v2.5.0, 2026-12-02, cold.py (k101)<br>2x Spark TP=2: release v2.0.0, 2026-10-10, llama-benchy 0.4.1.dev4+g0d4de4271; v1.4.0, 2026-10-07, fidelity_probe.py<br>1x Spark: not measured above 128K yet.<br>Data: [docs/data/capability.csv](docs/data/capability.csv), with the source file of every point.</sub>
 
 </details>
 <!-- speed:end -->
@@ -179,12 +179,12 @@ requests hit the prefix cache and run PP only on the new tokens.
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/depth-dark.svg"><img src="docs/img/depth-light.svg" alt="TG aggregate tok/s at context depth 0, 16K and 64K, c1/c4/c8. End values labelled." width="420"></picture>
 </p>
 
-<sub>Left: 1x Spark v2.1.0, 2x Spark TP=2 v2.2.0; c1, cold prefix. Right: 2x Spark TP=2 v2.0.0; llama-benchy, ISL/OSL 2048/512 at depth.</sub>
+<sub>Left: 1x Spark v2.5.0, 2x Spark TP=2 v2.0.0; c1, cold prefix. Right: 2x Spark TP=2 v2.0.0; llama-benchy, ISL/OSL 2048/512 at depth.</sub>
 
 <details>
 <summary><sub>Runs, method and raw data</sub></summary>
 
-<sub>Left: c1, cold prefix (no cache hit). Each point: mean of 1 to 4 samples of one run (n per point in the CSV).<br>1x Spark: release v2.1.0, 2026-10-10, llama-benchy 0.4.1.dev4+g0d4de4271<br>2x Spark TP=2: release v2.2.0, 2026-10-15, cold.py (k101)<br>Data: [docs/data/capability.csv](docs/data/capability.csv), with the source file of every point.<br><br>Right: 2x Spark TP=2: release v2.0.0, 2026-10-10, llama-benchy 0.4.1.dev4+g0d4de4271, mean ± sd of 3 runs, one boot (older release; shipped v2.2.0 not measured on this test yet). Server default sampling. Each point: ISL/OSL 2048/512 on top of the cached context, same harness as the concurrency chart. Concurrency levels measured at one depth only are left out.<br>Data: [docs/data/capability.csv](docs/data/capability.csv), with the source file of every point.</sub>
+<sub>Left: c1, cold prefix (no cache hit). Each point: mean of 1 to 4 samples of one run (n per point in the CSV).<br>1x Spark: release v2.5.0, 2026-12-02, cold.py (k101)<br>2x Spark TP=2: release v2.0.0, 2026-10-10, llama-benchy 0.4.1.dev4+g0d4de4271<br>Data: [docs/data/capability.csv](docs/data/capability.csv), with the source file of every point.<br><br>Right: 2x Spark TP=2: release v2.0.0, 2026-10-10, llama-benchy 0.4.1.dev4+g0d4de4271, mean ± sd of 3 runs, one boot. Server default sampling. Each point: ISL/OSL 2048/512 on top of the cached context, same harness as the concurrency chart. Concurrency levels measured at one depth only are left out.<br>Data: [docs/data/capability.csv](docs/data/capability.csv), with the source file of every point.</sub>
 
 </details>
 <!-- context:end -->
@@ -221,12 +221,12 @@ Release v2.0.0. llama-benchy task mode, ISL/OSL 2048/512, T=1.0, thinking on; me
 | ISL | PP tok/s | TTFT s | Release, run |
 |--:|--:|--:|---|
 | 512 | 1,718 ± 19 | 0.3 ± 0.0 | [v2.0.0, 2026-10-10, llama-benchy 0.4.1.dev4+g0d4de4271](results/k76-capability-matrix-20261010-1059/2x/) |
-| 2K | 2,892 ± 11 | 0.7 ± 0.0 | [v2.2.0, 2026-10-15, llama-benchy task mode](https://github.com/ursuciprian/qwen3.8-flash-next-1x-dgx-spark/tree/main/results/k101s-1x-gdn-prefill-views-ab-20261015-1600/tp2/) |
+| 2K | 2,809 ± 41 | 0.7 ± 0.0 | [v2.0.0, 2026-10-10, llama-benchy 0.4.1.dev4+g0d4de4271](results/k76-capability-matrix-20261010-1059/2x/) |
 | 8K | 2,865 ± 14 | 2.9 ± 0.0 | [v2.0.0, 2026-10-10, llama-benchy 0.4.1.dev4+g0d4de4271](results/k76-capability-matrix-20261010-1059/2x/) |
-| 16K | 2,986 ± 25 | 5.5 ± 0.0 | [v2.2.0, 2026-10-15, cold.py (k101)](https://github.com/ursuciprian/qwen3.8-flash-next-1x-dgx-spark/tree/main/results/k101s-1x-gdn-prefill-views-ab-20261015-1600/tp2/) |
+| 16K | 2,913 ± 7 | 5.6 ± 0.0 | [v2.0.0, 2026-10-10, llama-benchy 0.4.1.dev4+g0d4de4271](results/k76-capability-matrix-20261010-1059/2x/) |
 | 32K | 2,810 ± 5 | 11.7 ± 0.0 | [v2.0.0, 2026-10-10, llama-benchy 0.4.1.dev4+g0d4de4271](results/k76-capability-matrix-20261010-1059/2x/) |
-| 64K | 2,726 ± 6 | 24.0 ± 0.1 | [v2.2.0, 2026-10-15, cold.py (k101)](https://github.com/ursuciprian/qwen3.8-flash-next-1x-dgx-spark/tree/main/results/k101s-1x-gdn-prefill-views-ab-20261015-1600/tp2/) |
-| 128K | 2,426 ± 12 | 54.0 ± 0.3 | [v2.2.0, 2026-10-15, cold.py (k101)](https://github.com/ursuciprian/qwen3.8-flash-next-1x-dgx-spark/tree/main/results/k101s-1x-gdn-prefill-views-ab-20261015-1600/tp2/) |
+| 64K | 2,651 ± 2 | 24.8 ± 0.0 | [v2.0.0, 2026-10-10, llama-benchy 0.4.1.dev4+g0d4de4271](results/k76-capability-matrix-20261010-1059/2x/) |
+| 128K | 2,362 ± 3 | 55.5 ± 0.1 | [v2.0.0, 2026-10-10, llama-benchy 0.4.1.dev4+g0d4de4271](results/k76-capability-matrix-20261010-1059/2x/) |
 
 c1, cold prefix.
 <!-- matrix:end -->
@@ -245,7 +245,7 @@ c1, cold prefix.
 <details>
 <summary><sub>Runs, method and raw data</sub></summary>
 
-<sub>TG, coding c1 (median, n=36, T=0): 1x v2.1.0, 2026-10-10, coding_probe.py, up to 768 tokens out; TP=2 v2.0.0, 2026-10-10, coding_probe.py, up to 768 tokens out; not measured: 2x Spark DP=2.<br>TG c1, defaults: 1x v2.2.0, 2026-10-10, llama-benchy task mode; TP=2 v2.0.0, 2026-10-10, llama-benchy task mode; DP=2 v2.1.0, 2026-10-10, llama-benchy 0.4.1.dev4+g0d4de4271.<br>TG, aggregate c8, defaults: 1x v2.2.0, 2026-10-10, llama-benchy task mode; TP=2 v2.0.0, 2026-10-10, llama-benchy task mode; DP=2 v2.1.0, 2026-10-10, llama-benchy 0.4.1.dev4+g0d4de4271.<br>TTFT, ISL 16K, cold prefix: 1x v2.1.0, 2026-10-10, llama-benchy 0.4.1.dev4+g0d4de4271; TP=2 v2.2.0, 2026-10-15, cold.py (k101); not measured: 2x Spark DP=2.<br>KV cache: concurrent 262K-token requests: 1x v2.1.0, 2026-10-08, serve log; TP=2 v2.0.0, 2026-10-09, serve log; DP=2 v2.1.0, 2026-10-08, serve log.<br>TG c1/c8: llama-benchy task mode, ISL/OSL 2048/512, server defaults. KV row: vLLM's 'Maximum concurrency for 262,144 tokens per request' at boot (DP=2: two replicas, one pool each).<br>Data: [docs/data/capability.csv](docs/data/capability.csv), with the source file of every point.</sub>
+<sub>TG, coding c1 (median, n=36, T=0): 1x v2.1.0, 2026-10-10, coding_probe.py, up to 768 tokens out; TP=2 v2.0.0, 2026-10-10, coding_probe.py, up to 768 tokens out; not measured: 2x Spark DP=2.<br>TG c1, defaults: 1x v2.2.0, 2026-10-10, llama-benchy task mode; TP=2 v2.0.0, 2026-10-10, llama-benchy task mode; DP=2 v2.1.0, 2026-10-10, llama-benchy 0.4.1.dev4+g0d4de4271.<br>TG, aggregate c8, defaults: 1x v2.2.0, 2026-10-10, llama-benchy task mode; TP=2 v2.0.0, 2026-10-10, llama-benchy task mode; DP=2 v2.1.0, 2026-10-10, llama-benchy 0.4.1.dev4+g0d4de4271.<br>TTFT, ISL 16K, cold prefix: 1x v2.5.0, 2026-12-02, cold.py (k101); TP=2 v2.0.0, 2026-10-10, llama-benchy 0.4.1.dev4+g0d4de4271; not measured: 2x Spark DP=2.<br>KV cache: concurrent 262K-token requests: 1x v2.1.0, 2026-10-08, serve log; TP=2 v2.0.0, 2026-10-09, serve log; DP=2 v2.1.0, 2026-10-08, serve log.<br>TG c1/c8: llama-benchy task mode, ISL/OSL 2048/512, server defaults. KV row: vLLM's 'Maximum concurrency for 262,144 tokens per request' at boot (DP=2: two replicas, one pool each).<br>Data: [docs/data/capability.csv](docs/data/capability.csv), with the source file of every point.</sub>
 
 </details>
 <!-- setups:end -->
@@ -278,9 +278,9 @@ c1, cold prefix.
 | Hardmode | **90/100** | score /100, pass ≥ 88 (88 scenarios), T=0, thinking on |
 | TC-45 | **100/100** | regression test (1 scenario, 2 pts, 5 trials) |
 | Fidelity | **20/20** | 20 needles retrieved via tool calls, ISL 8K to ~245K |
-| Stragglers | **none** | no stalled request at c7-c16 |
+| Stragglers | **none** | no stalled request at c8-c16 |
 
-Gate run: release v2.2.0, 2026-10-16. Every release passes this gate before promotion.
+Gate run: release v2.0.0, 2026-10-09. Every release passes this gate before promotion.
 <!-- quality:end -->
 
 Full gate tables: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
@@ -297,7 +297,7 @@ Full gate tables: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 <details>
 <summary><sub>Runs, method and raw data</sub></summary>
 
-<sub>TG: llama-benchy task mode, ISL/OSL 2048/512, T=1.0, thinking on, from each release's own first run (usually its promotion A/B; the runs line below names each), unpaired across releases, so day-to-day drift is included; paired A/B per release in [VERSIONS.md](VERSIONS.md).<br>Shaded (b0 to v1.4.0): chat template default reasoning_effort xhigh; later releases at the recipe default, medium. Different reasoning lengths, so not like-for-like across the shade.<br>TG runs: b0 2026-09-23 (llama-benchy task mode, mean ± sd over runs, one boot); v1.0.0 2026-09-25, v1.1.0 2026-09-26, v1.2.0 2026-09-27, v1.3.0 2026-09-29 (llama-benchy task mode, mean of 2 candidate boots x 3 runs; sd not recorded); v1.4.0 2026-10-01 (llama-benchy task mode, mean of 2 boots x 3 runs, sd between boots); v1.5.0 2026-10-08, v2.0.0 2026-10-09 (llama-benchy task mode, mean of 2 boots x 4 runs, sd between boots).<br>Hardmode: promotion gate of each release (b0: gate on the pinned checkpoint), b0 2026-09-23, v1.0.0 2026-09-25, v1.1.0 2026-09-26, v1.2.0 2026-09-27, v1.3.0 2026-09-29, v1.4.0 2026-10-01, v1.5.0 2026-10-08, v2.0.0 2026-10-09, v2.1.0 2026-10-12, v2.2.0 2026-10-16.<br>Data: [docs/data/capability.csv](docs/data/capability.csv), with the source file of every point.</sub>
+<sub>TG: llama-benchy task mode, ISL/OSL 2048/512, T=1.0, thinking on, from each release's own first run (usually its promotion A/B; the runs line below names each), unpaired across releases, so day-to-day drift is included; paired A/B per release in [VERSIONS.md](VERSIONS.md).<br>Shaded (b0 to v1.4.0): chat template default reasoning_effort xhigh; later releases at the recipe default, medium. Different reasoning lengths, so not like-for-like across the shade.<br>TG runs: b0 2026-09-23 (llama-benchy task mode, mean ± sd over runs, one boot); v1.0.0 2026-09-25, v1.1.0 2026-09-26, v1.2.0 2026-09-27, v1.3.0 2026-09-29 (llama-benchy task mode, mean of 2 candidate boots x 3 runs; sd not recorded); v1.4.0 2026-10-01 (llama-benchy task mode, mean of 2 boots x 3 runs, sd between boots); v1.5.0 2026-10-08, v2.0.0 2026-10-09 (llama-benchy task mode, mean of 2 boots x 4 runs, sd between boots).<br>Hardmode: promotion gate of each release (b0: gate on the pinned checkpoint), b0 2026-09-23, v1.0.0 2026-09-25, v1.1.0 2026-09-26, v1.2.0 2026-09-27, v1.3.0 2026-09-29, v1.4.0 2026-10-01, v1.5.0 2026-10-08, v2.0.0 2026-10-09.<br>Data: [docs/data/capability.csv](docs/data/capability.csv), with the source file of every point.</sub>
 
 </details>
 <!-- history:end -->
@@ -307,10 +307,10 @@ Full gate tables: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 - **Weights:** NVFP4 experts, MXFP8 dense and attention. GDN projections in weight-only NVFP4 for calls under 41
   rows (TG up to c8), MXFP8 copy for 41+ rows (PP; TG at c9-c16).
 - **MTP:** 4 probabilistic drafts per step over a 131k-id draft vocabulary, rejection sampling (output
-  distribution unchanged); drafter D1 refit on the served model's outputs.
+  distribution unchanged); drafter D3 refit on the served model's outputs (since v2.1.0; D1 in v2.0.0).
 - **Parallelism:** TP=2 over RoCE (CX-7), one rank per GB10; all-reduce ~4% of a c1 TG step.
-- **Kernels:** b12x for GB10 (NVFP4 MoE, MXFP8 linears, 36 GDN layers, 12 QSA sparse-attention layers), autotuned
-  plan cache baked into the image.
+- **Kernels:** b12x for GB10 (NVFP4 MoE, MXFP8 linears, 36 GDN layers with prefill views since v2.2.0, 12 QSA
+  sparse-attention layers), autotuned plan cache and compile cache baked into the image.
 - **Serving defaults:** reasoning on at `reasoning_effort` medium, tool calling, max_model_len 262,144.
 
 ## Details
@@ -337,8 +337,8 @@ its raw file. Full grids for every build: [docs/BENCHMARKS.md](docs/BENCHMARKS.m
 | TG c16, tok/s: per request / aggregate | > max_num_seqs 8 | 22.1 <sup>b</sup> / 231.3 <sup>b</sup> | 21.7 <sup>c</sup> / 240.9 <sup>c</sup> |
 | TG, coding c1 (36 prompts), tok/s median: T=0 / defaults | 77 <sup>e</sup> / 61 <sup>e</sup> | 119 <sup>f</sup> / 92 <sup>f</sup> | not measured |
 | Copy-heavy (MTP acceptance near 1), aggregate tok/s c1 / c4 / c8, mean | 80.8 <sup>g</sup> / 183.5 <sup>g</sup> / 274.1 <sup>g</sup> | 120.5 <sup>h</sup> / 303.5 <sup>h</sup> / 453.4 <sup>h</sup> | not measured |
-| PP tok/s, ISL 2K / 16K / 64K / 128K, c1 | 1,760 <sup>d</sup> / 1,866 <sup>d</sup> / 1,993 <sup>d</sup> / 1,812 <sup>d</sup> | 2,892 <sup>i</sup> / 2,986 <sup>j</sup> / 2,726 <sup>j</sup> / 2,426 <sup>j</sup> | not measured |
-| TTFT s, ISL 2K / 16K / 64K / 128K, cold prefix | 1.2 <sup>d</sup> / 9.1 <sup>d</sup> / 32.9 <sup>d</sup> / 72.5 <sup>d</sup> | 0.7 <sup>i</sup> / 5.5 <sup>j</sup> / 24.0 <sup>j</sup> / 54.0 <sup>j</sup> | not measured |
+| PP tok/s, ISL 2K / 16K / 64K / 128K, c1 | 2,046 <sup>i</sup> / 2,538 <sup>j</sup> / 2,368 <sup>j</sup> / 1,992 <sup>j</sup> | 2,809 <sup>b</sup> / 2,913 <sup>b</sup> / 2,651 <sup>b</sup> / 2,362 <sup>b</sup> | not measured |
+| TTFT s, ISL 2K / 16K / 64K / 128K, cold prefix | 1.0 <sup>i</sup> / 6.5 <sup>j</sup> / 27.7 <sup>j</sup> / 65.8 <sup>j</sup> | 0.7 <sup>b</sup> / 5.6 <sup>b</sup> / 24.8 <sup>b</sup> / 55.5 <sup>b</sup> | not measured |
 | ITL p50, ms, c1 / c8 (MTP emits several tokens per step) | 19 <sup>k</sup> / 47 <sup>k</sup> | 13 <sup>l</sup> / 31 <sup>l</sup> | 19 <sup>m</sup> / 48 <sup>m</sup> |
 | Stream chunk gap p50, ms, c1 / c8 | 56 <sup>n</sup> / 143 <sup>n</sup> | 41 <sup>o</sup> / 90 <sup>o</sup> | not measured |
 | TG aggregate tok/s, depth 0 → 64K, c1 / c4 | 56.9 <sup>d</sup> → 55.6 <sup>d</sup> / 111.4 <sup>d</sup> → 98.4 <sup>d</sup> | 88.7 <sup>b</sup> → 82.8 <sup>b</sup> / 156.6 <sup>b</sup> → 104.3 <sup>b</sup> | 57.5 <sup>c</sup> → – / 137.5 <sup>c</sup> → – |
@@ -346,7 +346,7 @@ its raw file. Full grids for every build: [docs/BENCHMARKS.md](docs/BENCHMARKS.m
 | KV cache, tokens | 993,754 <sup>p</sup> | 3,525,633 <sup>q</sup> | 1,987,508 <sup>r</sup> |
 | Concurrent 262K requests in KV (vLLM count) | 3.79 <sup>s</sup> | 13.46 <sup>t</sup> | 2 × 3.79 <sup>u</sup> |
 | Requests that fit KV at 16K / 64K / 128K | 39.7 <sup>v</sup> / 14.1 <sup>v</sup> / 7.5 <sup>v</sup> | not measured | not measured |
-| Gate: hardmode / TC-45 / fidelity to ~245K / stragglers | 91 <sup>w</sup> / 100 <sup>w</sup> / 20/20 <sup>w</sup> / none, c8-c16 <sup>w</sup> | 90 <sup>x</sup> / 100 <sup>x</sup> / 20/20 <sup>x</sup> / none, c7-c16 <sup>x</sup> | 93 <sup>y</sup> / 100 <sup>y</sup> / 20/20 <sup>y</sup> / none, c5-c16 <sup>y</sup> |
+| Gate: hardmode / TC-45 / fidelity to ~245K / stragglers | 93 <sup>w</sup> / 100 <sup>w</sup> / 20/20 <sup>w</sup> / none, c5-c16 <sup>w</sup> | 90 <sup>x</sup> / 100 <sup>x</sup> / 20/20 <sup>x</sup> / none, c8-c16 <sup>x</sup> | 93 <sup>y</sup> / 100 <sup>y</sup> / 20/20 <sup>y</sup> / none, c5-c16 <sup>y</sup> |
 
 Releases and runs behind the numbers:
 
@@ -358,8 +358,8 @@ Releases and runs behind the numbers:
 - <sup>f</sup> two-Spark v2.0.0, 2026-10-10, k76-capability-matrix, coding_probe.py, up to 768 tokens out ([files](results/k76-capability-matrix-20261010-1059/2x/))
 - <sup>g</sup> one-Spark v2.1.0 (old name v3e), 2026-10-10, k76-capability-matrix, copy-heavy benchmark, 1,500 tokens out ([files](results/k76-capability-matrix-20261010-1059/))
 - <sup>h</sup> two-Spark v2.0.0, 2026-10-10, k76-capability-matrix, copy-heavy benchmark, 1,500 tokens out ([files](results/k76-capability-matrix-20261010-1059/2x/))
-- <sup>i</sup> two-Spark v2.2.0, 2026-10-15, promotion A/B, llama-benchy task mode ([files](https://github.com/ursuciprian/qwen3.8-flash-next-1x-dgx-spark/tree/main/results/k101s-1x-gdn-prefill-views-ab-20261015-1600/tp2/))
-- <sup>j</sup> two-Spark v2.2.0, 2026-10-15, promotion A/B, cold.py (k101) ([files](https://github.com/ursuciprian/qwen3.8-flash-next-1x-dgx-spark/tree/main/results/k101s-1x-gdn-prefill-views-ab-20261015-1600/tp2/))
+- <sup>i</sup> one-Spark v2.5.0, 2026-12-02, promotion A/B, llama-benchy task mode ([files](https://github.com/ursuciprian/qwen3.8-flash-next-1x-dgx-spark/tree/main/results/k125-1x-v250-abba-20261201/))
+- <sup>j</sup> one-Spark v2.5.0, 2026-12-02, promotion A/B, cold.py (k101) ([files](https://github.com/ursuciprian/qwen3.8-flash-next-1x-dgx-spark/tree/main/results/k125-1x-v250-abba-20261201/))
 - <sup>k</sup> one-Spark v2.1.0 (old name v3e), 2026-10-10, k76-capability-matrix, llm-inference-bench 0.7.6 ([files](results/k76-capability-matrix-20261010-1059/))
 - <sup>l</sup> two-Spark v2.0.0, 2026-10-10, k76-capability-matrix, llm-inference-bench 0.7.6 ([files](results/k76-capability-matrix-20261010-1059/2x/))
 - <sup>m</sup> DP=2 on one-Spark v2.1.0 (old name v3e), 2026-10-10, k76-capability-matrix, llm-inference-bench 0.7.6 ([files](results/k76-capability-matrix-20261010-1059/dp2/))
@@ -372,8 +372,8 @@ Releases and runs behind the numbers:
 - <sup>t</sup> two-Spark v2.0.0, 2026-10-09, serve log ([files](results/k77-2x-ship-check-20261009-2149/check/))
 - <sup>u</sup> DP=2 on one-Spark v2.1.0 (old name v3e), 2026-10-08, serve log ([files](results/dp2-gate-k72-20261008-1135/))
 - <sup>v</sup> one-Spark v1.3.0 (old name v3c), 2026-10-05, kv-capacity page accounting, same 14 GiB pool in 1× v2.0.0 and v2.1.0 ([files](https://github.com/ursuciprian/qwen3.8-flash-next-1x-dgx-spark/tree/main/results/tp1-v3c-20261005/))
-- <sup>w</sup> one-Spark v2.3.0, 2026-10-13, promotion gate ([1x repo](https://github.com/ursuciprian/qwen3.8-flash-next-1x-dgx-spark/blob/main/docs/BENCHMARKS.md))
-- <sup>x</sup> two-Spark v2.2.0, 2026-10-16, promotion gate ([files](results/k104-2x-gdn-views-gate-20261016-1131/))
+- <sup>w</sup> one-Spark v2.5.0, 2026-12-02, promotion gate ([files](https://github.com/ursuciprian/qwen3.8-flash-next-1x-dgx-spark/tree/main/results/k125g-1x-v250-gate-20261201/))
+- <sup>x</sup> two-Spark v2.0.0, 2026-10-09, promotion gate ([files](docs/BENCHMARKS.md))
 - <sup>y</sup> DP=2 on one-Spark v2.1.0 (old name v3e), 2026-10-08, quality gate through the router ([files](results/dp2-gate-k72-20261008-1135/))
 <!-- capability-table:end -->
 
@@ -389,12 +389,12 @@ Releases and runs behind the numbers:
 | **Disk** | ~140 GB per node (98 GiB checkpoint + 2.8 GB MXFP8 shard of 7c4f1bc1 + ~31 GB image) |
 | **Kernel** | `6.17.0-1032-nvidia`. `7.0.0-1019-nvidia` breaks NCCL `ibv_reg_mr` past ~85 GB GPU-resident ([forum](https://forums.developer.nvidia.com/t/dgx-spark-regression-kernel-7-0-0-1019-nvidia-causes-nccl-roce-ibv-reg-mr-iova2-enomem-6-17-0-1032-works/383023)) |
 | **Host setting** | `loginctl enable-linger nvidia` on both nodes (otherwise logind `RemoveIPC` kills the shm ring buffer) |
-| **Boot** | ~3 min warm (170 s on the v2.0.0 image check); a cold-page-cache boot was not timed on v2.0.0 (v1.5.0: ~9.5 min) |
+| **Boot** | ~5 min warm (279 s on the v2.2.0 image check; up to ~6 min when b12x kernels for your GPUs are not built yet); a cold-page-cache boot was not timed on v2.2.0 (v1.5.0: ~9.5 min) |
 | **Concurrency** | `max_num_seqs` 16, KV pool 3,527,297 tokens on the v2.0.0 check boot (vLLM sizes it at each boot; v1.x boots logged 3.57M to 3.76M, and the per-rank MXFP8 copies of v2.0.0 take about 4%) |
 
 Checkpoint: [`ursuciprian/Qwen3.8-Flash-Next-NVFP4-GDN-MSE`](https://huggingface.co/ursuciprian/Qwen3.8-Flash-Next-NVFP4-GDN-MSE)
-@ `16c9bd54` (v2.0.0): [`local-inference-lab/Qwen3.8-Flash-Next-NVFP4`](https://huggingface.co/local-inference-lab/Qwen3.8-Flash-Next-NVFP4)
-@ `7c4f1bc1` with the GDN projections requantized to weight-only NVFP4 and the retrained drafter D1 (NVFP4 experts;
+@ `03f4a057` (since v2.1.0, drafter D3; v2.0.0: `16c9bd54`, drafter D1): [`local-inference-lab/Qwen3.8-Flash-Next-NVFP4`](https://huggingface.co/local-inference-lab/Qwen3.8-Flash-Next-NVFP4)
+@ `7c4f1bc1` with the GDN projections requantized to weight-only NVFP4 and a retrained drafter (D3 since v2.1.0) (NVFP4 experts;
 MXFP8 dense and attention; 98 GiB). PP-sized GDN calls (41+ rows) use the MXFP8 GDN weights of 7c4f1bc1, read
 from its shard 35, which the recipe downloads on the first boot. Image and video input are not tested.
 
@@ -425,7 +425,7 @@ from its shard 35, which the recipe downloads on the first boot. Image and video
 |---|---|---|---|
 | [`qwen3.8-flash-next-2x-dgx-spark`](recipes/qwen3.8-flash-next/qwen3.8-flash-next-2x-dgx-spark.yaml) | v2.2.0 | `k104s-20261016-21e0b201-d21d7ade-10d0acc8-warm` (also `2x-v2.2.0`) | Default |
 | [`qwen3.8-flash-next-2x-dgx-spark-previous`](recipes/qwen3.8-flash-next/qwen3.8-flash-next-2x-dgx-spark-previous.yaml) | v2.1.0 | `k94-20261013-21e0b201-d21d7ade-warm` (also `2x-v2.1.0`) | Rollback, same checkpoint without GDN prefill views |
-| `qwen3.8-flash-next-1x-dgx-spark`, `-previous` | one-Spark v2.3.0 / v2.2.0 | | Compatibility copies; the one-Spark recipes live in [qwen3.8-flash-next-1x-dgx-spark](https://github.com/ursuciprian/qwen3.8-flash-next-1x-dgx-spark) |
+| `qwen3.8-flash-next-1x-dgx-spark`, `-previous` | compat copies (shipped 1x is v2.5.0) | | Compatibility copies; current one-Spark releases live in [qwen3.8-flash-next-1x-dgx-spark](https://github.com/ursuciprian/qwen3.8-flash-next-1x-dgx-spark) |
 
 Rolling back to `-previous` (v2.1.0) needs no download: it serves the same checkpoint (`ursuciprian/Qwen3.8-Flash-Next-NVFP4-GDN-MSE` @ `03f4a057` plus shard 35 of 7c4f1bc1) on the v2.1.0 image. v2.2.0 keeps its torch compile cache in a root of its own (`VLLM_CACHE_ROOT`), so switching does not recompile: in the v2.2.0 check the v2.2.0 boot loaded its cache from its own root, and the v2.1.0 boot after it left the shared root unchanged. The v2.0.0 recipe is archived in [archive/recipes/](archive/recipes/qwen3.8-flash-next/qwen3.8-flash-next-2x-dgx-spark-v2.0.0-20261009.yaml). Renames: [recipes/RENAMES.md](recipes/RENAMES.md).
 
@@ -498,7 +498,7 @@ since most of those answers took over 30 minutes at 8 concurrent requests. Overr
 | OOM / earlyoom at start | Unified memory: `gpu_memory_utilization` ≥ 0.84 starves host RAM. Keep 0.80 and clear other containers |
 | NCCL `ibv_reg_mr_iova2 ... Cannot allocate memory` | Kernel `7.0.0-1019-nvidia`; hold `6.17.0-1032-nvidia` |
 | `ShmRingBuffer ... shared_memory` crash | `loginctl enable-linger nvidia` on both nodes |
-| Garbled output | Rank checkpoint mismatch: both serve logs must show `snapshots/16c9bd54` (`7c4f1bc1` on `-previous`) ([why](docs/REFERENCE.md#tuning-and-troubleshooting)) |
+| Garbled output | Rank checkpoint mismatch: both serve logs must show `snapshots/03f4a057` ([why](docs/REFERENCE.md#tuning-and-troubleshooting)) |
 | Empty `content`, long reasoning | `max_tokens` ran out during thinking; raise it or send `"reasoning_effort": "low"` |
 | Old release boots after an upgrade | `sparkrun registry update qwen38-flashnext` |
 | Anything else | Try the `-previous` recipe, then open an issue with `sparkrun logs <recipe> -a` |

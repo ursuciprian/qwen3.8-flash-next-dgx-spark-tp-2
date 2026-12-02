@@ -116,7 +116,7 @@ root (no recompile, nothing saved), 0 plans measured, 682 records on both ranks,
 PASS on the first boot. The v2.1.0 boot that restored the pair after the check left the shared compile cache root as
 it was (no artifact rewritten), so going back to v2.1.0 did not recompile either.
 
-Raw files: [1x repo `results/k101s-1x-gdn-prefill-views-ab-20261015-1600/tp2/`](https://github.com/ursuciprian/qwen3.8-flash-next-1x-dgx-spark/tree/main/results/k101s-1x-gdn-prefill-views-ab-20261015-1600/tp2/),
+Raw files: [1x repo k101s-1x-gdn-prefill-views-ab-20261015-1600/tp2/](https://github.com/ursuciprian/qwen3.8-flash-next-1x-dgx-spark/tree/main/results/k101s-1x-gdn-prefill-views-ab-20261015-1600/tp2/),
 [`results/k104-2x-gdn-views-gate-20261016-1131/`](../results/k104-2x-gdn-views-gate-20261016-1131/),
 [`results/k104s-2x-ship-check-20261016-1438/`](../results/k104s-2x-ship-check-20261016-1438/).
 
